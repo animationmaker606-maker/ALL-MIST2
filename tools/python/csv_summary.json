@@ -1,0 +1,24 @@
+{
+  "name": "csv_summary",
+  "description": "Summarise CSV text per column: type, counts of filled/missing/unique values, and min/max/mean for numeric columns. The first row is treated as the header.",
+  "script": "csv_summary.py",
+  "permissions": [],
+  "inputSchema": {
+    "type": "object",
+    "required": ["csv"],
+    "additionalProperties": false,
+    "properties": {
+      "csv": { "type": "string", "maxLength": 1000000 },
+      "delimiter": { "type": "string", "minLength": 1, "maxLength": 1, "default": "," }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": ["rows", "columns"],
+    "properties": {
+      "rows": { "type": "integer" },
+      "columns": { "type": "array", "items": { "type": "object", "required": ["name", "type"], "properties": { "name": { "type": "string" }, "type": { "type": "string" } } } }
+    }
+  },
+  "docs": "Input: {\"csv\":\"a,b\\n1,2\",\"delimiter\":\",\"}. Pass CSV text (for example from fs_read); the tool itself does not read files. Stops after 100000 rows."
+}

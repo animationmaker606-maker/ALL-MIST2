@@ -1,0 +1,4 @@
+{
+  "_comment": "Registry of vetted external GitHub tools. An entry is registered ONLY when vetted is true, a license is recorded, and localPath exists inside the workspace. See docs/EXTERNAL-REPOS.md. Empty by default: nothing external is trusted until you vet it.",
+  "entries": []
+}

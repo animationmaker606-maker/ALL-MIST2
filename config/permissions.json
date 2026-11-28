@@ -1,0 +1,23 @@
+{
+  "policy": {
+    "fs.read": "allow",
+    "fs.write": "ask",
+    "network": "ask",
+    "exec": "ask",
+    "mcp": "ask"
+  },
+  "network": {
+    "allowedHosts": ["api.github.com", "github.com"],
+    "allowLoopbackHttp": false
+  },
+  "exec": {
+    "timeoutMs": 30000,
+    "maxOutputBytes": 200000,
+    "commands": {
+      "git": { "allowedSubcommands": ["status", "log", "diff", "show", "ls-files", "rev-parse", "branch"] },
+      "node": { "scriptInWorkspace": true },
+      "python3": { "scriptInWorkspace": true },
+      "ls": {}
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "servers": [
+    {
+      "name": "example",
+      "description": "Bundled demo MCP server (echo and utc_time). Used to prove the MCP integration end to end.",
+      "enabled": true,
+      "trust": "bundled",
+      "command": "node",
+      "args": ["mcp-servers/example-server/server.js"],
+      "env": {},
+      "timeoutMs": 10000
+    }
+  ]
+}

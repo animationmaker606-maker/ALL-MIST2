@@ -1,0 +1,66 @@
+{
+  "defaultProvider": "auto",
+  "fallbackOrder": ["anthropic", "openai", "openrouter", "ollama"],
+  "timeoutMs": 60000,
+  "providers": [
+    {
+      "id": "anthropic",
+      "label": "Anthropic",
+      "type": "anthropic",
+      "enabled": true,
+      "baseUrl": "https://api.anthropic.com",
+      "apiKeyEnv": "ANTHROPIC_API_KEY",
+      "requiresKey": true,
+      "defaultModel": "claude-sonnet-5-5",
+      "models": ["claude-sonnet-5-5"],
+      "notes": "Messages API. Model ids are editable hints; use one your account can access."
+    },
+    {
+      "id": "openai",
+      "label": "OpenAI",
+      "type": "openai-compatible",
+      "enabled": true,
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY",
+      "requiresKey": true,
+      "defaultModel": "gpt-4o-mini",
+      "models": ["gpt-4o-mini"],
+      "notes": "Chat Completions. The default model is an example; change it to one you have access to."
+    },
+    {
+      "id": "openrouter",
+      "label": "OpenRouter",
+      "type": "openai-compatible",
+      "enabled": true,
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "requiresKey": true,
+      "defaultModel": "openrouter/auto",
+      "models": ["openrouter/auto"],
+      "notes": "OpenAI-compatible gateway to many models."
+    },
+    {
+      "id": "ollama",
+      "label": "Ollama (local)",
+      "type": "openai-compatible",
+      "enabled": false,
+      "baseUrl": "http://localhost:11434/v1",
+      "apiKeyEnv": null,
+      "requiresKey": false,
+      "defaultModel": "llama3.1",
+      "models": ["llama3.1"],
+      "notes": "Disabled by default. Enable in Settings once a local Ollama server is running."
+    },
+    {
+      "id": "mock",
+      "label": "Mock (offline, NOT a real AI)",
+      "type": "mock",
+      "enabled": true,
+      "requiresKey": false,
+      "fallbackEligible": false,
+      "defaultModel": "mock-1",
+      "models": ["mock-1"],
+      "notes": "Deterministic placeholder for tests and offline UI demos. Never used as an automatic fallback."
+    }
+  ]
+}

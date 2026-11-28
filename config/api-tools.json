@@ -1,0 +1,28 @@
+{
+  "tools": [
+    {
+      "name": "github_repo_info",
+      "description": "Fetch public metadata (license, default branch, stars, last push, archived flag) for a GitHub repository through the GitHub REST API.",
+      "method": "GET",
+      "url": "https://api.github.com/repos/{owner}/{repo}",
+      "headers": {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "am-ecosystem"
+      },
+      "authEnv": "GITHUB_TOKEN",
+      "authScheme": "Bearer",
+      "inputSchema": {
+        "type": "object",
+        "required": ["owner", "repo"],
+        "additionalProperties": false,
+        "properties": {
+          "owner": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,100}$", "description": "GitHub user or organisation" },
+          "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,100}$", "description": "Repository name" }
+        }
+      },
+      "pick": ["full_name", "description", "license", "default_branch", "stargazers_count", "forks_count", "open_issues_count", "pushed_at", "archived", "fork", "html_url", "topics"],
+      "docs": "Requires the 'network' permission and api.github.com in config/permissions.json network.allowedHosts. Unauthenticated calls are rate limited by GitHub; set GITHUB_TOKEN to raise the limit."
+    }
+  ]
+}

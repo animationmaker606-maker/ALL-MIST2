@@ -1,0 +1,30 @@
+{
+  "name": "text_stats",
+  "description": "Compute word, sentence, line and character counts, unique words, average word length, reading time and the most frequent words of a text.",
+  "script": "text_stats.py",
+  "permissions": [],
+  "inputSchema": {
+    "type": "object",
+    "required": ["text"],
+    "additionalProperties": false,
+    "properties": {
+      "text": { "type": "string", "maxLength": 500000 },
+      "topN": { "type": "integer", "minimum": 1, "maximum": 50, "default": 10 }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": ["characters", "words", "lines", "sentences", "uniqueWords", "topWords"],
+    "properties": {
+      "characters": { "type": "integer" },
+      "words": { "type": "integer" },
+      "lines": { "type": "integer" },
+      "sentences": { "type": "integer" },
+      "uniqueWords": { "type": "integer" },
+      "avgWordLength": { "type": "number" },
+      "readingTimeMinutes": { "type": "number" },
+      "topWords": { "type": "array", "items": { "type": "object", "required": ["word", "count"], "properties": { "word": { "type": "string" }, "count": { "type": "integer" } } } }
+    }
+  },
+  "docs": "Input: {\"text\":\"...\",\"topN\":10}. Pure computation on the text you pass; it does not read files. Reading time assumes 200 words/minute. Words shorter than 3 letters are excluded from topWords."
+}
